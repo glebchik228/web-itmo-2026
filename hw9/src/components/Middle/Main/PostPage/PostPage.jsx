@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import Comment from './Comment';
 import PostArticle from '../PostArticle/PostArticle';
 
 const PostPage = ({post, comments, users, user, createComment, setPage}) => {
@@ -23,15 +24,9 @@ const PostPage = ({post, comments, users, user, createComment, setPage}) => {
             <PostArticle post={post} commentCount={comments.length}/>
             <h2>Comments</h2>
             {comments.length === 0 && <p>No comments yet.</p>}
-            {comments.map(comment => {
-                const author = users.find(item => item.id === comment.userId);
-                return (
-                    <div className="comment" key={comment.id}>
-                        <strong>{author ? `${author.name} (${author.login})` : 'Unknown user'}</strong>
-                        <p>{comment.text}</p>
-                    </div>
-                );
-            })}
+            {comments.map(comment => (
+                <Comment key={comment.id} comment={comment} users={users}/>
+            ))}
             {user ? (
                 <form className="form comment-form" onSubmit={handleSubmit}>
                     <label htmlFor="comment-text">Write a comment</label>

@@ -68,6 +68,7 @@ function App({users: initialUsers, postsData, commentsData = []}) {
             break;
         case 'post':
             content = <PostPage
+                key={selectedPostId}
                 post={posts.find(item => item.id === selectedPostId)}
                 comments={comments.filter(item => item.postId === selectedPostId)}
                 users={users}
