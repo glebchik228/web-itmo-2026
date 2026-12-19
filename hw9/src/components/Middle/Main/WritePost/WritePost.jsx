@@ -8,16 +8,13 @@ const WritePost = ({setPage, createPost}) => {
 
     const handleSubmit = (event) => {
         event.preventDefault()
-        const title = titleInputRef.current.value
-        const text = textInputRef.current.value
-        if (title.trim().length === 0 || text.trim().length === 0) {
+        const title = titleInputRef.current.value.trim()
+        const text = textInputRef.current.value.trim()
+        if (!title || !text) {
             setError('Title or text can not be empty')
             return
         }
-        createPost({
-            title: title,
-            text: text
-        })
+        createPost({title, text})
         setPage('index')
     }
 

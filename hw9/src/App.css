@@ -2,6 +2,7 @@ main article .title a {
     color: inherit;
 }
 
+aside section .body,
 main article .body p {
     white-space: pre-wrap;
 }
